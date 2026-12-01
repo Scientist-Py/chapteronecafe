@@ -308,11 +308,13 @@ export default function MenuSection({
     []
   );
 
+  const isSearching = searchQuery.trim().length > 0;
+
   const filteredItems = useMemo(() => {
     const activeQ = correctedQuery || searchQuery.toLowerCase().trim();
     return menuItemsData
       .map((item) => {
-        const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+        const matchesCategory = isSearching || activeCategory === 'all' || item.category === activeCategory;
         let matchesQuick = true;
         if (quickFilter === 'popular') matchesQuick = Boolean(item.isPopular);
         if (quickFilter === 'under150') matchesQuick = item.price <= 150;
@@ -328,10 +330,10 @@ export default function MenuSection({
       .filter((entry) => entry.score > 0)
       .sort((a, b) => (activeQ ? b.score - a.score : 0))
       .map((entry) => entry.item);
-  }, [activeCategory, searchQuery, correctedQuery, quickFilter]);
+  }, [activeCategory, searchQuery, correctedQuery, quickFilter, isSearching]);
 
   const showPopularSection =
-    activeCategory === 'all' && !searchQuery.trim() && quickFilter === 'all';
+    activeCategory === 'all' && !isSearching && quickFilter === 'all';
 
   const scrollToAllMenu = (catId = null) => {
     if (catId) setActiveCategory(catId);
@@ -343,8 +345,9 @@ export default function MenuSection({
 
   return (
     <div className="max-w-6xl mx-auto px-3.5 sm:px-6 space-y-6 pb-8">
-      {/* Category Thumbnail Strip */}
-      <section aria-label="Categories" className="pt-2">
+      {/* Category Thumbnail Strip (hidden while searching so results appear immediately) */}
+      {!isSearching && (
+        <section aria-label="Categories" className="pt-2">
         <div className="flex items-start gap-3 sm:gap-4 overflow-x-auto pb-2 no-scrollbar">
           {menuCategoriesList.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -384,6 +387,7 @@ export default function MenuSection({
           })}
         </div>
       </section>
+      )}
 
       {/* Popular Picks (Featured Burger + Horizontal Scroll / Grid) */}
       {showPopularSection && (
@@ -503,7 +507,9 @@ export default function MenuSection({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-[#1A1A1A] font-heading">
-              {activeCategory === 'all'
+              {isSearching
+                ? 'Search Results'
+                : activeCategory === 'all'
                 ? 'Full Menu'
                 : menuCategoriesList.find((c) => c.id === activeCategory)?.name || activeCategory}
             </h2>

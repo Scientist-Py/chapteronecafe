@@ -58,7 +58,7 @@ export default function App() {
             quickFilter={quickFilter}
             setQuickFilter={setQuickFilter}
           />
-          <Hero onOrderNow={handleHeroOrderNow} />
+          {!searchQuery.trim() && <Hero onOrderNow={handleHeroOrderNow} />}
           <MenuSection
             activeCategory={activeCategory}
             setActiveCategory={setActiveCategory}
