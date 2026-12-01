@@ -15,8 +15,8 @@ export default function Footer() {
               alt="Chapter One Cafe" 
               className="w-8 h-8 rounded-full object-cover border border-gray-200"
             />
-            <span className="text-base font-bold text-[#1D1D1F] tracking-tight font-heading">
-              CHAPTER ONE <span className="text-[#B8860B]">CAFE</span>
+            <span className="text-base font-bold text-[#1A1A1A] tracking-tight font-heading">
+              CHAPTER ONE <span className="text-[#E31837]">CAFE</span>
             </span>
           </div>
           <p className="text-xs leading-relaxed text-secondaryText">
@@ -30,10 +30,9 @@ export default function Footer() {
             Quick Links
           </h4>
           <ul className="space-y-1.5 text-xs">
-            <li><a href="#hero" className="hover:text-[#B8860B] transition-colors">Home</a></li>
-            <li><a href="#menu" className="hover:text-[#B8860B] transition-colors">Digital Menu</a></li>
-            <li><a href="#about" className="hover:text-[#B8860B] transition-colors">About Us</a></li>
-            <li><a href="#contact" className="hover:text-[#B8860B] transition-colors">Contact</a></li>
+            <li><a href="#top" className="hover:text-[#E31837] transition-colors">Home</a></li>
+            <li><a href="#all-menu" className="hover:text-[#E31837] transition-colors">Digital Menu</a></li>
+            <li><a href="#contact" className="hover:text-[#E31837] transition-colors">Contact</a></li>
           </ul>
         </div>
 

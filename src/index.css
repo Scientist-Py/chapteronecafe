@@ -5,12 +5,12 @@
 @layer base {
   html {
     color-scheme: light;
-    background-color: #FAFAFA;
+    background-color: #FAF7F2;
   }
   
   body {
-    background-color: #FAFAFA;
-    color: #1D1D1F;
+    background-color: #FAF7F2;
+    color: #1A1A1A;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -19,7 +19,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Poppins', sans-serif;
     letter-spacing: -0.02em;
-    color: #1D1D1F;
+    color: #1A1A1A;
   }
 }
 

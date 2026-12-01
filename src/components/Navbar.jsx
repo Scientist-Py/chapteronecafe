@@ -1,167 +1,119 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Menu as MenuIcon, X, MapPin, Sparkles, ShoppingBag } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu as MenuIcon, X, Bell, ShoppingBag, Phone, Sparkles } from 'lucide-react';
 import { restaurantInfo } from '../data/menuData';
 import { useCart } from '../context/CartContext';
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar({ onSelectOffers }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   const { totalItemCount, setIsCartOpen } = useCart();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 15);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const navLinks = [
-    { name: 'Home', href: '#hero' },
-    { name: 'Menu', href: '#menu' },
-    { name: 'About', href: '#about' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '#top' },
+    { name: 'Popular Picks', href: '#popular' },
+    { name: 'Full Menu', href: '#all-menu' },
+    { name: 'Contact & Location', href: '#contact' },
   ];
 
+  const handleBellClick = () => {
+    if (onSelectOffers) {
+      onSelectOffers();
+    }
+    const el = document.getElementById('offers');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
-    <header className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'glass-nav py-3 shadow-apple-light' : 'bg-[#FAFAFA]/90 backdrop-blur-md py-4'}`}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        
-        {/* Logo */}
-        <a href="#hero" className="flex items-center gap-2.5 group">
-          <img 
-            src="/logo.jpg" 
-            alt="Chapter One Cafe" 
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-gray-200 shadow-sm"
+    <header className="sticky top-0 left-0 right-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#EFEAE2]/80">
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        {/* Left: Hamburger Menu Button */}
+        <button
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          className="w-10 h-10 rounded-xl bg-white border border-[#EFEAE2] shadow-sm flex items-center justify-center text-[#1A1A1A] hover:border-[#E31837]/40 active:scale-95 transition-all flex-shrink-0"
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5 text-[#E31837]" /> : <MenuIcon className="w-5 h-5" />}
+        </button>
+
+        {/* Center: Brand */}
+        <a href="#top" className="flex items-center gap-2 text-center min-w-0">
+          <img
+            src="/logo.jpg"
+            alt="Chapter One Cafe"
+            className="w-7 h-7 rounded-full object-cover border border-[#EFEAE2] flex-shrink-0"
           />
-          <div>
-            <span className="text-base sm:text-lg font-bold tracking-tight text-[#1D1D1F] block leading-tight font-heading group-hover:text-[#B8860B] transition-colors">
-              CHAPTER ONE <span className="text-[#B8860B]">CAFE</span>
-            </span>
-            <span className="text-[10px] text-secondaryText tracking-wider uppercase block -mt-0.5 font-medium">
-              Baghpat, UP
-            </span>
-          </div>
+          <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#1A1A1A] font-heading leading-none truncate">
+            Chapter One <span className="text-[#E31837]">Cafe</span>
+          </span>
         </a>
 
-        {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-7">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-xs font-semibold text-[#1D1D1F] hover:text-[#B8860B] transition-colors py-1 relative group"
-            >
-              {link.name}
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#B8860B] transition-all duration-300 group-hover:w-full"></span>
-            </a>
-          ))}
-        </nav>
+        {/* Right: Bell + Bag */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <button
+            onClick={handleBellClick}
+            className="w-10 h-10 rounded-xl bg-white border border-[#EFEAE2] shadow-sm flex items-center justify-center text-[#1A1A1A] hover:border-[#E31837]/40 active:scale-95 transition-all relative"
+            aria-label="View Offers"
+          >
+            <Bell className="w-4.5 h-4.5" />
+            <span className="absolute -top-1 -right-1 bg-[#E31837] text-white text-[9px] font-extrabold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center border-2 border-[#FAF7F2]">
+              1
+            </span>
+          </button>
 
-        {/* Desktop Call & Cart Actions */}
-        <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-[#1D1D1F] text-white hover:bg-[#B8860B] transition-all duration-200 shadow-xs relative"
+            className="w-10 h-10 rounded-xl bg-white border border-[#EFEAE2] shadow-sm flex items-center justify-center text-[#1A1A1A] hover:border-[#E31837]/40 active:scale-95 transition-all relative"
+            aria-label="Open Cart"
           >
-            <ShoppingBag className="w-3.5 h-3.5 text-[#B8860B]" />
-            <span>Basket</span>
+            <ShoppingBag className="w-4.5 h-4.5" />
             {totalItemCount > 0 && (
-              <span className="bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">
+              <span className="absolute -top-1 -right-1 bg-[#E31837] text-white text-[9px] font-extrabold min-w-[16px] h-4 px-1 rounded-full flex items-center justify-center border-2 border-[#FAF7F2]">
                 {totalItemCount}
               </span>
             )}
           </button>
-
-          <a
-            href={`tel:${restaurantInfo.phone}`}
-            className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-white text-[#1D1D1F] border border-gray-200 hover:border-[#B8860B] hover:text-[#B8860B] transition-all duration-200 shadow-xs"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#B8860B]" />
-            <span>{restaurantInfo.phoneFormatted}</span>
-          </a>
         </div>
-
-        {/* Mobile Buttons */}
-        <div className="flex md:hidden items-center gap-2">
-          {/* Mobile Cart Icon */}
-          <button
-            onClick={() => setIsCartOpen(true)}
-            className="p-2 rounded-full bg-[#1D1D1F] text-white shadow-xs relative active:scale-95 transition-transform"
-            aria-label="View Cart"
-          >
-            <ShoppingBag className="w-4 h-4 text-[#B8860B]" />
-            {totalItemCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">
-                {totalItemCount}
-              </span>
-            )}
-          </button>
-
-          <a
-            href={`tel:${restaurantInfo.phone}`}
-            className="p-2 rounded-full bg-white border border-gray-200 text-[#B8860B] shadow-xs active:scale-95 transition-transform"
-            aria-label="Call Us"
-          >
-            <Phone className="w-4 h-4" />
-          </a>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-white border border-gray-200 text-[#1D1D1F] shadow-xs focus:outline-none"
-            aria-label="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#B8860B]" /> : <MenuIcon className="w-5 h-5" />}
-          </button>
-        </div>
-
       </div>
 
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-b border-gray-200 overflow-hidden shadow-lg"
-          >
-            <div className="px-5 py-5 space-y-3 flex flex-col">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-sm font-semibold text-[#1D1D1F] hover:text-[#B8860B] py-2 border-b border-gray-100 flex items-center justify-between"
-                >
-                  <span>{link.name}</span>
-                  <Sparkles className="w-3.5 h-3.5 text-[#B8860B]/40" />
-                </a>
-              ))}
-              
-              <div className="pt-2 flex flex-col gap-2">
-                <button
-                  onClick={() => { setMobileMenuOpen(false); setIsCartOpen(true); }}
-                  className="flex items-center justify-center gap-2 py-3 rounded-full font-bold bg-[#1D1D1F] text-white text-xs shadow-xs"
-                >
-                  <ShoppingBag className="w-3.5 h-3.5 text-[#B8860B]" />
-                  <span>View Order Basket ({totalItemCount} items)</span>
-                </button>
+      {/* Slide-down Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="bg-white border-t border-[#EFEAE2] shadow-lg px-4 py-4 space-y-2 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#1A1A1A] hover:bg-[#FAF7F2] hover:text-[#E31837] transition-colors"
+              >
+                <span>{link.name}</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#E31837]/50" />
+              </a>
+            ))}
+          </div>
 
-                <a
-                  href={`tel:${restaurantInfo.phone}`}
-                  className="flex items-center justify-center gap-2 py-3 rounded-full font-bold bg-[#B8860B] text-white text-xs shadow-xs"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Call to Order ({restaurantInfo.phone})</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <div className="pt-2 border-t border-gray-100 flex flex-col sm:flex-row gap-2">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setIsCartOpen(true);
+              }}
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-bold bg-[#1A1A1A] text-white text-xs"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 text-[#E31837]" />
+              <span>View Basket ({totalItemCount})</span>
+            </button>
+            <a
+              href={`tel:${restaurantInfo.phone}`}
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-bold bg-[#E31837] text-white text-xs"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>Call {restaurantInfo.phoneFormatted}</span>
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

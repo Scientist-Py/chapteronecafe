@@ -7,7 +7,7 @@ export default function ContactSection() {
   const whatsappUrl = `https://wa.me/${restaurantInfo.whatsappNumber}?text=${encodeURIComponent('Hi Chapter One Cafe! I would like to inquire or visit.')}`;
 
   return (
-    <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8 bg-[#FAFAFA]">
+    <section id="contact" className="py-12 px-3.5 sm:px-6 bg-[#FAF7F2]">
       <div className="max-w-6xl mx-auto">
         
         <div className="text-center mb-8">
@@ -15,7 +15,7 @@ export default function ContactSection() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-[#B8860B] text-xs font-semibold uppercase tracking-wider mb-2 shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#EFEAE2] text-[#E31837] text-xs font-semibold uppercase tracking-wider mb-2 shadow-xs"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>VISIT US</span>
@@ -39,7 +39,7 @@ export default function ContactSection() {
           className="max-w-xl mx-auto bg-white rounded-2xl p-6 sm:p-8 border border-gray-200/80 shadow-light-card text-center space-y-5"
         >
           {/* Location Pin */}
-          <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center mx-auto text-[#B8860B]">
+          <div className="w-12 h-12 rounded-full bg-[#FDF2F4] border border-[#F5DCE0] flex items-center justify-center mx-auto text-[#E31837]">
             <MapPin className="w-6 h-6" />
           </div>
 
@@ -54,7 +54,7 @@ export default function ContactSection() {
           </div>
 
           <div className="flex items-center justify-center gap-1.5 text-xs text-secondaryText">
-            <Clock className="w-3.5 h-3.5 text-[#B8860B]" />
+            <Clock className="w-3.5 h-3.5 text-[#E31837]" />
             <span>{restaurantInfo.openingHours}</span>
           </div>
 
@@ -64,9 +64,9 @@ export default function ContactSection() {
             {/* Phone Button */}
             <a
               href={`tel:${restaurantInfo.phone}`}
-              className="py-3 px-4 rounded-xl bg-gray-50 border border-gray-200 hover:border-[#B8860B] text-[#1D1D1F] font-bold flex flex-col items-center gap-1 transition-all active:scale-98"
+              className="py-3 px-4 rounded-xl bg-[#FAF7F2] border border-[#EFEAE2] hover:border-[#E31837] text-[#1A1A1A] font-bold flex flex-col items-center gap-1 transition-all active:scale-98"
             >
-              <Phone className="w-4 h-4 text-[#B8860B]" />
+              <Phone className="w-4 h-4 text-[#E31837]" />
               <span className="text-[10px] uppercase text-secondaryText">Call Cafe</span>
               <span className="text-xs">{restaurantInfo.phoneFormatted}</span>
             </a>
@@ -76,9 +76,9 @@ export default function ContactSection() {
               href={restaurantInfo.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-3 px-4 rounded-xl bg-[#1D1D1F] text-white font-bold flex flex-col items-center gap-1 transition-all active:scale-98 shadow-sm"
+              className="py-3 px-4 rounded-xl bg-[#1A1A1A] text-white font-bold flex flex-col items-center gap-1 transition-all active:scale-98 shadow-sm"
             >
-              <Navigation className="w-4 h-4 text-[#B8860B]" />
+              <Navigation className="w-4 h-4 text-[#E31837]" />
               <span className="text-[10px] uppercase text-white/70">Navigate</span>
               <span className="text-xs">Google Maps</span>
             </a>

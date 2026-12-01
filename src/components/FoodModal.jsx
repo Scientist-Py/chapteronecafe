@@ -71,7 +71,7 @@ export default function FoodModal({ item, onClose }) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 border border-gray-200 text-[#1D1D1F] hover:text-[#B8860B] shadow-sm transition-all"
+            className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/95 border border-gray-200 text-[#1A1A1A] hover:text-[#E31837] shadow-sm transition-all"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -79,29 +79,18 @@ export default function FoodModal({ item, onClose }) {
 
           <div className="overflow-y-auto">
             {/* Header Image Container (Full Uncropped Image View) */}
-            <div className="relative h-60 sm:h-72 w-full bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 flex items-center justify-center overflow-hidden p-3">
+            <div className="relative h-56 sm:h-68 w-full bg-[#FAF7F2] flex items-center justify-center overflow-hidden p-4 border-b border-[#EFEAE2]">
               {item.image ? (
-                <>
-                  {/* Subtle Ambient Blurred Background */}
-                  <img
-                    src={item.image}
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover blur-xl opacity-35 scale-110 pointer-events-none"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  {/* Full 100% Uncropped Food Image */}
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="relative z-10 max-h-full max-w-full object-contain drop-shadow-2xl rounded-xl"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="relative z-10 max-h-full max-w-full object-contain drop-shadow-md rounded-xl"
+                  loading="eager"
+                  decoding="async"
+                />
               ) : (
-                <div className="w-full h-full bg-gradient-to-b from-gray-100 to-gray-50 flex flex-col items-center justify-center text-center p-5">
-                  <Utensils className="w-8 h-8 text-[#B8860B] mb-1" />
+                <div className="w-full h-full bg-[#FAF7F2] flex flex-col items-center justify-center text-center p-5">
+                  <Utensils className="w-8 h-8 text-[#E31837] mb-1" />
                   <span className="text-xs font-medium text-secondaryText">Freshly Prepared Dish</span>
                 </div>
               )}
@@ -117,13 +106,13 @@ export default function FoodModal({ item, onClose }) {
             <div className="p-5 space-y-5">
               
               <div>
-                <span className="text-[10px] font-bold tracking-widest text-[#B8860B] uppercase">
+                <span className="text-[10px] font-bold tracking-widest text-[#E31837] uppercase">
                   {item.category}
                 </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1D1D1F] font-heading leading-tight mt-0.5">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#1A1A1A] font-heading leading-tight mt-0.5">
                   {item.name}
                 </h2>
-                <p className="text-xs text-secondaryText leading-relaxed mt-1">
+                <p className="text-xs text-[#6B7280] leading-relaxed mt-1">
                   {item.description}
                 </p>
               </div>
@@ -132,10 +121,10 @@ export default function FoodModal({ item, onClose }) {
               {item.hasSizes && item.sizes && (
                 <div className="space-y-2 pt-2 border-t border-gray-100">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#1D1D1F] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">
                       Select Size Variant
                     </label>
-                    <span className="text-[10px] text-amber-700 font-semibold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                    <span className="text-[10px] text-[#E31837] font-semibold bg-[#FDF2F4] px-2 py-0.5 rounded-full border border-[#F5DCE0]">
                       Required
                     </span>
                   </div>
@@ -150,17 +139,17 @@ export default function FoodModal({ item, onClose }) {
                           onClick={() => setSelectedSizeIndex(idx)}
                           className={`p-3 rounded-xl border text-center transition-all relative ${
                             isSelected
-                              ? 'border-[#B8860B] bg-amber-50/80 text-[#1D1D1F] shadow-sm font-bold'
+                              ? 'border-[#E31837] bg-[#FDF2F4] text-[#1A1A1A] shadow-sm font-bold'
                               : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
                           }`}
                         >
                           {isSelected && (
-                            <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#B8860B] text-white flex items-center justify-center">
+                            <div className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#E31837] text-white flex items-center justify-center">
                               <Check className="w-2.5 h-2.5" />
                             </div>
                           )}
                           <div className="text-xs font-bold">{sizeOpt.name}</div>
-                          <div className="text-xs font-extrabold text-[#B8860B] mt-1">₹{sizeOpt.price}</div>
+                          <div className="text-xs font-extrabold text-[#E31837] mt-1">₹{sizeOpt.price}</div>
                         </button>
                       );
                     })}
@@ -170,7 +159,7 @@ export default function FoodModal({ item, onClose }) {
 
               {/* CHEESE & CRUST ADD-ONS */}
               <div className="space-y-2 pt-2 border-t border-gray-100">
-                <label className="text-xs font-bold text-[#1D1D1F] uppercase tracking-wider block">
+                <label className="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider block">
                   Add-on Options
                 </label>
 
@@ -180,17 +169,17 @@ export default function FoodModal({ item, onClose }) {
                     onClick={() => setStuffedCrust(!stuffedCrust)}
                     className={`w-full p-3 rounded-xl border flex items-center justify-between transition-all ${
                       stuffedCrust
-                        ? 'border-[#B8860B] bg-amber-50/80 text-[#1D1D1F]'
+                        ? 'border-[#E31837] bg-[#FDF2F4] text-[#1A1A1A]'
                         : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 text-xs font-semibold">
-                      <div className={`w-4 h-4 rounded border flex items-center justify-center ${stuffedCrust ? 'bg-[#B8860B] border-[#B8860B] text-white' : 'border-gray-300'}`}>
+                      <div className={`w-4 h-4 rounded border flex items-center justify-center ${stuffedCrust ? 'bg-[#E31837] border-[#E31837] text-white' : 'border-gray-300'}`}>
                         {stuffedCrust && <Check className="w-3 h-3" />}
                       </div>
                       <span>Extra Cheese Stuffed Crust</span>
                     </div>
-                    <span className="text-xs font-bold text-[#B8860B]">
+                    <span className="text-xs font-bold text-[#E31837]">
                       + ₹{stuffedCrustPrices[selectedSizeIndex] || 40}
                     </span>
                   </button>
@@ -201,17 +190,17 @@ export default function FoodModal({ item, onClose }) {
                   onClick={() => setExtraCheeseSlice(!extraCheeseSlice)}
                   className={`w-full p-3 rounded-xl border flex items-center justify-between transition-all ${
                     extraCheeseSlice
-                      ? 'border-[#B8860B] bg-amber-50/80 text-[#1D1D1F]'
+                      ? 'border-[#E31837] bg-[#FDF2F4] text-[#1A1A1A]'
                       : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 text-xs font-semibold">
-                    <div className={`w-4 h-4 rounded border flex items-center justify-center ${extraCheeseSlice ? 'bg-[#B8860B] border-[#B8860B] text-white' : 'border-gray-300'}`}>
+                    <div className={`w-4 h-4 rounded border flex items-center justify-center ${extraCheeseSlice ? 'bg-[#E31837] border-[#E31837] text-white' : 'border-gray-300'}`}>
                       {extraCheeseSlice && <Check className="w-3 h-3" />}
                     </div>
                     <span>Extra Cheese Slice</span>
                   </div>
-                  <span className="text-xs font-bold text-[#B8860B]">+ ₹20</span>
+                  <span className="text-xs font-bold text-[#E31837]">+ ₹20</span>
                 </button>
               </div>
 
@@ -246,13 +235,13 @@ export default function FoodModal({ item, onClose }) {
           </div>
 
           {/* SINGLE CLEAR ACTION: ADD TO CART */}
-          <div className="p-4 bg-gray-50 border-t border-gray-200">
+          <div className="p-4 bg-[#FAF7F2] border-t border-[#EFEAE2]">
             <button
               onClick={handleAddToCart}
-              className="w-full py-3.5 px-5 rounded-2xl font-bold bg-[#1D1D1F] text-white hover:bg-[#B8860B] flex items-center justify-between shadow-md active:scale-98 transition-all"
+              className="w-full py-3.5 px-5 rounded-2xl font-bold bg-[#E31837] hover:bg-[#C81430] text-white flex items-center justify-between shadow-md active:scale-98 transition-all"
             >
               <div className="flex items-center gap-2">
-                <ShoppingBag className="w-4.5 h-4.5 text-[#B8860B]" />
+                <ShoppingBag className="w-4.5 h-4.5 text-white" />
                 <span className="text-sm">Add Item to Cart</span>
               </div>
               <span className="text-sm font-extrabold bg-white/20 px-3 py-1 rounded-lg">

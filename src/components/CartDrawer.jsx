@@ -58,15 +58,15 @@ export default function CartDrawer() {
     const orderId = `ORD-${Date.now().toString().slice(-6)}`;
     const dateFormatted = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-    // 4. Format Itemized WhatsApp Message
+    // 4. Format Clean & Well-Spaced Itemized WhatsApp Message
     const itemLines = cart.map((ci, idx) => {
       let line = `${idx + 1}. *${sanitizeInput(ci.name)}*`;
       if (ci.sizeName) line += ` (${sanitizeInput(ci.sizeName)})`;
-      line += ` x${ci.quantity} - ₹${ci.unitPrice * ci.quantity}`;
+      line += ` x${ci.quantity}  —  ₹${ci.unitPrice * ci.quantity}`;
 
       const addOnDetails = [];
-      if (ci.stuffedCrust) addOnDetails.push(`   + Cheese Stuffed Crust (+₹${ci.crustPrice})`);
-      if (ci.extraCheeseSlice) addOnDetails.push(`   + Extra Cheese Slice (+₹20)`);
+      if (ci.stuffedCrust) addOnDetails.push(`   • Cheese Stuffed Crust (+₹${ci.crustPrice})`);
+      if (ci.extraCheeseSlice) addOnDetails.push(`   • Extra Cheese Slice (+₹20)`);
 
       if (addOnDetails.length > 0) {
         line += '\n' + addOnDetails.join('\n');
@@ -74,21 +74,27 @@ export default function CartDrawer() {
       return line;
     });
 
-    const tableStr = cleanTable ? `📍 *Table / Note:* ${cleanTable}\n` : '';
-
     const whatsappText = [
-      `👋 *CHAPTER ONE CAFE ORDER* (${orderId})`,
-      `👤 *Name:* ${cleanName}`,
-      `📞 *Phone:* ${cleanPhone}`,
-      tableStr ? tableStr.trim() : null,
+      `*NEW ORDER — CHAPTER ONE CAFE*`,
+      `Order ID: ${orderId}`,
       ``,
-      `📋 *ORDERED ITEMS (${totalItemCount}):*`,
+      `*Customer Details*`,
+      `Name: ${cleanName}`,
+      `Phone: ${cleanPhone}`,
+      cleanTable ? `Table / Note: ${cleanTable}` : null,
+      ``,
+      `*Order Items (${totalItemCount})*`,
+      ``,
       itemLines.join('\n\n'),
-      `-----------------------------`,
-      `💰 *TOTAL AMOUNT: ₹${cartSubtotal}*`,
-      `-----------------------------`,
-      `Please confirm & prepare our order!`
-    ].filter(Boolean).join('\n');
+      ``,
+      `-------------------------`,
+      `*Total Payable: ₹${cartSubtotal}*`,
+      `-------------------------`,
+      ``,
+      `Please confirm & prepare this order. Thank you!`
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
     const whatsappUrl = `https://wa.me/${restaurantInfo.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
 
@@ -135,9 +141,9 @@ export default function CartDrawer() {
           className="relative w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden border border-gray-200 shadow-2xl z-10 my-0 sm:my-auto max-h-[92vh] flex flex-col justify-between"
         >
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-gray-50/80">
+          <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-[#FAF7F2]">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-[#B8860B]">
+              <div className="w-9 h-9 rounded-full bg-[#FDF2F4] border border-[#F5DCE0] flex items-center justify-center text-[#E31837]">
                 <ShoppingBag className="w-5 h-5" />
               </div>
               <div>

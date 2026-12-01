@@ -4,13 +4,13 @@ import { Sparkles, Heart, Award, ShieldCheck } from 'lucide-react';
 
 export default function AboutSection() {
   const highlights = [
-    { icon: <Award className="w-5 h-5 text-[#B8860B]" />, title: "Quality First", desc: "Finest artisanal ingredients & recipes." },
-    { icon: <ShieldCheck className="w-5 h-5 text-[#B8860B]" />, title: "Fresh Preparation", desc: "Prepared fresh upon each order." },
-    { icon: <Heart className="w-5 h-5 text-[#B8860B]" />, title: "Warm Ambience", desc: "Crafted for memorable dining moments." }
+    { icon: <Award className="w-5 h-5 text-[#E31837]" />, title: "Quality First", desc: "Finest artisanal ingredients & recipes." },
+    { icon: <ShieldCheck className="w-5 h-5 text-[#E31837]" />, title: "Fresh Preparation", desc: "Prepared fresh upon each order." },
+    { icon: <Heart className="w-5 h-5 text-[#E31837]" />, title: "Warm Ambience", desc: "Crafted for memorable dining moments." }
   ];
 
   return (
-    <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 bg-[#FAFAFA]">
+    <section id="about" className="py-12 px-3.5 sm:px-6 bg-[#FAF7F2]">
       <div className="max-w-6xl mx-auto">
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -23,7 +23,7 @@ export default function AboutSection() {
             transition={{ duration: 0.5 }}
             className="space-y-4"
           >
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200 text-[#B8860B] text-xs font-semibold uppercase tracking-wider shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#EFEAE2] text-[#E31837] text-xs font-semibold uppercase tracking-wider shadow-xs">
               <Sparkles className="w-3.5 h-3.5" />
               <span>OUR STORY</span>
             </div>
@@ -77,11 +77,11 @@ export default function AboutSection() {
 
               <div className="pt-4 border-t border-gray-100 grid grid-cols-2 gap-3 text-center">
                 <div>
-                  <div className="text-xl font-extrabold text-[#B8860B]">100%</div>
+                  <div className="text-xl font-extrabold text-[#E31837]">100%</div>
                   <div className="text-[11px] text-secondaryText">Fresh & Authentic</div>
                 </div>
                 <div>
-                  <div className="text-xl font-extrabold text-[#B8860B]">Artisan</div>
+                  <div className="text-xl font-extrabold text-[#E31837]">Artisan</div>
                   <div className="text-[11px] text-secondaryText">Craft Recipes</div>
                 </div>
               </div>
